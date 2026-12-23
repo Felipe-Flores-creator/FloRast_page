@@ -38,5 +38,10 @@ const EN_CODIGO = [
   ['entrega_dron', 'drone_delivery'], ['ortomosaico', 'orthomosaic'], ['nube.laz', 'cloud.laz'], ['campo_5m', 'field_5m'],
   ['otra_orto', 'other_ortho'], ['orto.tif', 'ortho.tif'], ['copas_clases', 'crown_classes'], ['copas', 'crowns'],
   ['fila', 'row'], ['motor', 'engine'],
+  ['percentil 90 en vez de la mediana', '90th percentile instead of the median'], ['descarta escenas con más de 40 % de nubes', 'skips scenes with more than 40% clouds'], ['píxeles de 20 m', '20 m pixels'],
+  ['agua_invierno', 'winter_water'], ['agua', 'water'], ['humedal', 'wetland'], ['meses', 'months'], ['diciembre', 'december'], ['enero', 'january'], ['febrero', 'february'], ['nombre', 'name'], ['inicio', 'start'], ['fin', 'end'],
+  ['Listo', 'Done'], ['periodos', 'periods'], ['antes', 'before'], ['despues', 'after'], ['fechas', 'dates'], ['zona_incendio', 'fire_area'], ['predios', 'farms'], ['Cancelado', 'Cancelled'], ['resultado', 'result'],
+  ['Revisa los archivos', 'Check the files'], ['Sin conexión, intenta más tarde', 'No connection, try again later'], ['No se pudo', 'It failed'], ['mi_mapa', 'my_map'], ['primer_ndvi', 'first_ndvi'],
 ];
-export const codigo = (k) => (idioma === 'en' ? EN_CODIGO.reduce((s, [a, b]) => s.replaceAll(a, b), k) : k);
+export const aIngles = (k) => EN_CODIGO.reduce((s, [a, b]) => s.replace(new RegExp(`(?<!\\p{L})${a.replace('.', '\\.')}(?!\\p{L})`, 'gu'), b), k);
+export const codigo = (k) => (idioma === 'en' ? aIngles(k) : k);

@@ -1,4 +1,5 @@
-import { PASOS, RECETAS, ERRORES, LIMITES } from './aprender.js';
+import { INSTALAR, LINEAS, INDICES, MUESTRAS, NIVELES, RECETAS, TROPIEZOS, ERRORES, LIMITES, VER, GLOSARIO } from './aprender.js';
+import { armarGuion } from './generador.js';
 import { fuenteGitHub, enlaceNuevo } from './github.js';
 import { _, idioma, cambiarIdioma, traducirPagina, codigo } from './idioma.js';
 
@@ -419,16 +420,30 @@ async function verReportes(vista) {
 
 /* ---------- Aprender ---------- */
 const conCopia = (k) => h('div', { class: 'con-copia' }, h('pre', { tabindex: 0 }, h('code', {}, k)), h('button', { type: 'button', class: 'copiar', onclick: () => copiar(k) }, _('Copiar')));
-$('#pasos').append(...PASOS.map(([t, k]) => h('li', {}, h('h3', {}, _(t)), conCopia(codigo(k)))));
-$('#errores').append(...ERRORES.map(([t, d]) => h('div', {}, h('dt', {}, _(t)), h('dd', {}, _(d)))));
+const COLORES = ['resultado', 'duda', 'critica', 'discusion', 'idea', 'bug', 'novedad'];
+const lista = (id, datos) => $(id).append(...datos.map(([t, d]) => h('div', {}, h('dt', {}, _(t)), h('dd', {}, _(d)))));
+lista('#errores', ERRORES); lista('#tropiezos', TROPIEZOS); lista('#terminos', GLOSARIO);
 $('#limites').append(...LIMITES.map((t) => h('li', {}, _(t))));
+$('#pasos').append(...INSTALAR.map((p, i) => h('li', { color: COLORES[i] }, h('span', { class: 'num' }, String(i + 1)),
+  h('div', {}, h('h3', {}, _(p.t)), h('p', {}, _(p.d))),
+  h('div', {}, p.k && conCopia(codigo(p.k)), h('p', { class: 'veras' }, h('b', {}, _('Qué esperar:')), ' ', _(p.v))))));
+$('#explicado').append(...LINEAS.map(([k, d], i) => h('div', { color: COLORES[i % 5] }, h('pre', { tabindex: 0 }, h('code', {}, codigo(k))), h('p', {}, _(d)))));
+$('#explicado').after(h('div', { class: 'fila' }, h('button', { type: 'button', class: 'boton', onclick: () => copiar(codigo(LINEAS.map((l) => l[0]).join('\n'))) }, _('Copiar el código completo'))));
+$('#pasos-ver').append(...VER.map(([t, d], i) => h('li', { color: COLORES[i] }, h('h3', {}, _(t)), h('p', {}, _(d)))));
+const irA = (id) => $(`#${id}`).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+$$('[data-ir]').forEach((b) => { b.onclick = () => irA(b.dataset.ir); });
+$('#indice').append(...[['instalar', _('Instalar')], ['lineas', _('Entender el código')], ['generador', _('Tu terreno')], ['recetas', _('Recetas')], ['ver', _('Ver en QGIS')], ['glosario', _('Glosario')], ['fallas', _('Si algo falla')]]
+  .map(([id, n]) => h('button', { type: 'button', onclick: () => irA(id) }, n)));
+
 function verReceta(i) {
   const r = RECETAS[i];
-  $('#menu-recetas').replaceChildren(...RECETAS.map((x, j) => h('button', { type: 'button', color: x.c, 'aria-pressed': String(i === j), onclick: () => { verReceta(j); $$('#menu-recetas button')[j].focus({ preventScroll: true }); } }, _(x.n))));
+  $('#menu-recetas').replaceChildren(...NIVELES.flatMap((n, v) => [h('h3', {}, _(n)), ...RECETAS.map((x, j) => x.v === v && h('button', { type: 'button', color: x.c, 'data-r': j, 'aria-pressed': String(i === j), onclick: () => { verReceta(j); $(`#menu-recetas [data-r="${j}"]`).focus({ preventScroll: true }); } }, _(x.n))).filter(Boolean)]));
   const a = $('#receta');
   a.style.setProperty('--c', `var(--${r.c})`);
   a.className = 'receta-codigo';
-  a.replaceChildren(h('h3', {}, _(r.n)), h('p', {}, _(r.t)), conCopia(codigo(r.k)),
+  a.replaceChildren(h('h3', {}, _(r.n)), h('p', {}, _(r.t)),
+    h('dl', { class: 'ficha' }, h('div', {}, h('dt', {}, _('Necesitas')), h('dd', {}, _(r.q))), h('div', {}, h('dt', {}, _('Obtienes')), h('dd', {}, _(r.o)))),
+    r.k ? conCopia(codigo(r.k)) : h('ol', {}, r.p.map((x) => h('li', {}, _(x)))),
     ...(r.img ? [h('figure', {}, h('img', { src: r.img, alt: _(r.alt), loading: 'lazy' }), h('figcaption', {}, _(r.pie)))] : []),
     h('div', {}, h('button', { type: 'button', class: 'boton fantasma', 'data-publicar': 'duda', 'data-titulo': `${_(r.n)}: ` }, _('Preguntar sobre esto'))));
 }
@@ -503,6 +518,46 @@ $$('#idioma button').forEach((b) => {
   b.setAttribute('aria-pressed', String(b.lang === idioma));
   b.onclick = () => b.lang !== idioma && cambiarIdioma(b.lang);
 });
+
+/* ---------- Simulador de NDVI ---------- */
+const decimal = (n, d) => n.toLocaleString(idioma, { minimumFractionDigits: d, maximumFractionDigits: d });
+function simular() {
+  const rojo = Number($('#luz-roja').value); const nir = Number($('#luz-nir').value);
+  const v = (nir - rojo) / (nir + rojo);
+  const c = lut(PALETAS.NDVI)[Math.round(255 * Math.min(1, Math.max(0, (v + 0.2) / 1.1)))];
+  const p = $('#pixel');
+  p.style.background = `rgb(${c.map(Math.round)})`;
+  p.style.color = c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11 > 125 ? '#000' : '#fff';
+  $('#ndvi-valor').textContent = decimal(v, 2);
+  $('#ndvi-texto').textContent = v < 0 ? _('Agua, nieve o nubes') : v < 0.2 ? _('Suelo desnudo, roca o ciudad') : v < 0.5 ? _('Vegetación escasa o seca') : _('Vegetación densa y sana');
+  $('#v-roja').textContent = `${rojo} %`; $('#v-nir').textContent = `${nir} %`;
+  $('#formula').textContent = `(${nir} − ${rojo}) / (${nir} + ${rojo}) = ${decimal(v, 2)}`;
+  $$('#muestras button').forEach((b, i) => b.setAttribute('aria-pressed', String(MUESTRAS[i][1] === rojo && MUESTRAS[i][2] === nir)));
+}
+$('#muestras').append(...MUESTRAS.map(([n, a, b]) => h('button', { type: 'button', onclick: () => { $('#luz-roja').value = a; $('#luz-nir').value = b; simular(); } }, _(n))));
+$('#luz-roja').oninput = $('#luz-nir').oninput = simular;
+simular();
+
+/* ---------- Generador de script ---------- */
+$('#g-indice').append(...INDICES.map(([k, d]) => h('option', { value: k }, `${_(d)} (${k})`)));
+let guion = '';
+function generar() {
+  const r = armarGuion({ centro: $('#g-centro').value, ancho: $('#g-ancho').value, inicio: $('#g-inicio').value, fin: $('#g-fin').value, indice: $('#g-indice').value });
+  $('#g-error').textContent = r.error ? _(r.error) : '';
+  $('#g-bajar').disabled = !!r.error;
+  if (r.error) { $('#g-resumen').textContent = ''; $('#g-codigo').replaceChildren(); return; }
+  guion = codigo(r.guion);
+  $('#g-codigo').replaceChildren(conCopia(guion));
+  $('#g-resumen').textContent = _('El mapa tendrá unos {0} píxeles de 10 metros.', Math.round((r.ancho * 100) ** 2).toLocaleString(idioma));
+}
+$('#f-generador').oninput = generar;
+$('#f-generador').onsubmit = (e) => e.preventDefault();
+$('#g-bajar').onclick = () => {
+  const url = URL.createObjectURL(new Blob([guion], { type: 'text/x-python' }));
+  const a = h('a', { download: codigo('mi_mapa.py') }); a.href = url; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+generar();
 
 /* ---------- Rutas ---------- */
 async function mostrar() {
