@@ -7,7 +7,7 @@
     "db:local": "wrangler d1 migrations apply florast-comunidad --local",
     "db:remota": "wrangler d1 migrations apply florast-comunidad --remote",
     "dev": "npm run db:local && wrangler dev --port 8787",
-    "test": "node --test pruebas/api.test.js pruebas/paginas.test.js pruebas/github.test.js",
+    "test": "node --test pruebas/api.test.js pruebas/paginas.test.js pruebas/github.test.js pruebas/idioma.test.js",
     "paginas": "node herramientas/paginas.js",
     "publicar": "wrangler deploy"
   },

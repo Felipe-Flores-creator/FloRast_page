@@ -32,6 +32,9 @@ main:focus{outline:0}
 .barra nav a:hover,.barra nav a[aria-current]{color:#fff}.barra nav a[aria-current]{box-shadow:0 2px #fff}
 .cuenta{display:flex;gap:10px}#btn-cuenta{max-width:180px;overflow:hidden;text-overflow:ellipsis}
 
+.idioma{display:flex;border:1.5px solid #5a5e66;border-radius:99px;padding:3px}.idioma button{border:0;background:none;color:var(--suave);font-weight:650;font-size:14px;min-height:36px;min-width:42px;border-radius:99px}
+.idioma button:hover{color:#fff}.idioma [aria-pressed=true]{background:#fff;color:#000}
+
 .portada{position:relative;display:grid;align-items:center;min-height:min(780px,calc(100svh - 70px));padding:48px max(5vw,16px,calc((100vw - 1360px)/2));overflow:hidden;isolation:isolate}
 .mapa{position:absolute;inset:0 0 0 44%;z-index:-1}
 .mapa canvas{width:100%;height:100%;object-fit:cover;display:block;image-rendering:auto}
@@ -130,7 +133,7 @@ footer.banda{border-top:1px solid var(--linea);display:flex;flex-wrap:wrap;gap:1
 
 @media(max-width:1000px){.bloques{grid-template-columns:repeat(3,minmax(0,1fr))}.bloques button{min-height:170px}.recetas,.aprender-inicio{grid-template-columns:minmax(0,1fr)}.menu{grid-template-columns:1fr 1fr}.errores{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){
-.solo-ancho{display:none}.barra{gap:14px;flex-wrap:wrap;row-gap:0}.barra nav{order:3;flex-basis:100%}.cuenta{margin-left:auto}.cuenta .boton{padding:0 14px}#btn-cuenta{max-width:92px;display:block}
+.solo-ancho{display:none}.barra{gap:14px;flex-wrap:wrap;row-gap:0}.barra nav{order:3;flex:1 1 55%}.idioma{order:4;margin-bottom:6px}.cuenta{margin-left:auto}.cuenta .boton{padding:0 14px}#btn-cuenta{max-width:92px;display:block}
 .portada{padding:0 0 36px;min-height:0}.mapa{position:relative;inset:auto;height:44svh;grid-row:1}.lema{max-width:none;padding:26px 16px 0}
 .bloques{grid-template-columns:1fr 1fr}.bloques button{min-height:150px;padding:16px 14px}.comparar,.errores{grid-template-columns:minmax(0,1fr)}.limites{columns:1}
 #buscador{flex:1 1 100%;flex-wrap:wrap}#buscar,#orden{flex:1 1 200px}dialog{padding:20px}}

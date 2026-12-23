@@ -1,5 +1,6 @@
 // Fuente de datos para GitHub Pages: cada publicación es un issue del repositorio y cada respuesta, un comentario.
 export const PREFIJOS = { resultado: 'Resultado', duda: 'Duda', bug: 'Bug', critica: 'Crítica', discusion: 'Discusión', idea: 'Idea', novedad: 'Novedad' };
+const PREFIJOS_EN = { resultado: 'Result', duda: 'Question', bug: 'Bug', critica: 'Critique', discusion: 'Discussion', idea: 'Idea', novedad: 'News' };
 const POR_PAGINA = 18;
 const plano = (t) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
@@ -19,7 +20,7 @@ export function separar(cuerpo) {
 
 export function aTema(i) {
   const m = i.title.match(/^\s*\[([^\]]+)\]\s*/);
-  let categoria = m && Object.keys(PREFIJOS).find((k) => k === plano(m[1]));
+  let categoria = m && Object.keys(PREFIJOS).find((k) => [k, plano(PREFIJOS_EN[k])].includes(plano(m[1])));
   const titulo = categoria ? i.title.slice(m[0].length) || i.title : i.title;
   const equipo = i.author_association === 'OWNER';
   if (!categoria || (categoria === 'novedad' && !equipo)) categoria = 'discusion';
@@ -42,11 +43,12 @@ export function filtrar(todos, q) {
   return { temas: lista.slice(p * POR_PAGINA, (p + 1) * POR_PAGINA), mas: lista.length > (p + 1) * POR_PAGINA, conteo };
 }
 
-export function enlaceNuevo(repo, { categoria, titulo, texto, version }) {
-  const cuerpo = texto + (version ? `\n\nVersión de FloRast: ${version}` : '');
-  const url = (c) => `https://github.com/${repo}/issues/new?${new URLSearchParams({ title: `[${PREFIJOS[categoria]}] ${titulo}`, body: c })}`;
+export function enlaceNuevo(repo, { categoria, titulo, texto, version, idioma }) {
+  const en = idioma === 'en';
+  const cuerpo = texto + (version ? `\n\n${en ? 'FloRast version' : 'Versión de FloRast'}: ${version}` : '');
+  const url = (c) => `https://github.com/${repo}/issues/new?${new URLSearchParams({ title: `[${(en ? PREFIJOS_EN : PREFIJOS)[categoria]}] ${titulo}`, body: c })}`;
   // GitHub rechaza direcciones muy largas: en ese caso el texto se copia y se pega a mano.
-  return url(cuerpo).length < 7000 ? { url: url(cuerpo) } : { url: url('(Pega aquí tu texto: ya está copiado)'), copiar: cuerpo };
+  return url(cuerpo).length < 7000 ? { url: url(cuerpo) } : { url: url(en ? '(Paste your text here: it is already copied)' : '(Pega aquí tu texto: ya está copiado)'), copiar: cuerpo };
 }
 
 export function fuenteGitHub(repo) {
