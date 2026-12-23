@@ -118,10 +118,25 @@ dialog label{font-weight:600;margin-top:4px}dialog p,dialog li{color:var(--suave
 #dlg-foto{width:auto;max-width:96vw;padding:0;border:0;background:#000;border-radius:12px}#dlg-foto img{max-height:92dvh;max-width:96vw}#dlg-foto .cerrar{position:absolute;right:10px;top:10px;z-index:1;background:#000c}
 #aviso{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:#fff;color:#000;border-radius:99px;padding:13px 22px;font-weight:650;z-index:50;max-width:92vw}#aviso:empty{display:none}
 
-.aprender-inicio{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,5vw,80px)}
-.aprender-inicio p{font-size:18px;margin-top:20px;max-width:46ch}
-.pasos{list-style:none;margin:0;padding:0;display:grid;gap:18px}.pasos h3{margin-bottom:10px;color:var(--resultado)}.pasos li+li h3{color:var(--duda)}.pasos li+li+li h3{color:var(--idea)}
-.receta-codigo pre{background:#000;border:0}
+.aprender-inicio{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:center}
+.aprender-inicio>div:first-child{display:grid;gap:24px;justify-items:start}.aprender-inicio>div:first-child>p:not(.nota){font-size:19px;max-width:46ch;color:#dfe1e5}.aprender-inicio .nota{margin:0}
+.simulador{display:grid;gap:12px;background:var(--panel);border-radius:22px;padding:clamp(18px,2.6vw,32px)}.simulador>p{color:#dfe1e5}.simulador .filtros{margin:4px 0}.simulador label b{float:right}
+.pixel{border-radius:16px;min-height:190px;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between}.pixel output{font-size:clamp(60px,8vw,96px);font-weight:800;line-height:1;letter-spacing:-.04em}.pixel span{font-weight:650;font-size:18px}
+input[type=range]{width:100%;accent-color:#fff;height:28px;margin:0}
+.indice{position:sticky;top:69px;z-index:10;display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px,calc((100vw - 1360px)/2));background:#000;border-block:1px solid var(--linea);scrollbar-width:none}
+.indice button{flex:none;background:none;border:0;min-height:44px;padding:0 14px;border-radius:99px;color:var(--suave);font-weight:600}.indice button:hover{background:#222428;color:#fff}
+#vista-aprender section{scroll-margin-top:110px}
+.pasos{list-style:none;margin:36px 0 0;padding:0}.pasos li{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1.1fr);gap:8px 28px;padding:28px 0;border-top:1px solid var(--linea)}
+.pasos .num{font-size:52px;font-weight:800;line-height:.95;color:var(--c)}.pasos p{color:#dfe1e5;margin-top:10px;max-width:60ch}.veras{border-radius:10px;background:color-mix(in srgb,var(--c) 14%,#060607);padding:11px 15px;font-size:15px;margin-top:10px!important}.veras b{color:var(--c)}
+.pasos li>div:last-child>:first-child{margin-top:0!important}
+.explicado{margin-top:28px;border-radius:18px;overflow:hidden;background:var(--panel)}.explicado>div{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);border-top:1px solid var(--linea)}.explicado>div:first-child{border:0}
+.explicado pre{border:0;border-radius:0;background:none;color:var(--c);padding:16px 20px}.explicado p{padding:15px 20px;color:#dfe1e5;background:#17181b}.explicado+.fila{margin-top:18px}
+.generador{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;margin-top:28px;align-items:start}.generador form{display:grid;gap:10px;background:color-mix(in srgb,var(--duda) 13%,#060607);border-radius:20px;padding:clamp(18px,2.6vw,28px)}.generador label{font-weight:600;margin-top:6px;display:block}.generador .dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}.generador .dos input{margin-top:8px}.generador .boton{margin-top:16px}.generador .ayuda{color:#dfe1e5}
+.pasos-ver{list-style:none;counter-reset:n;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-radius:20px;overflow:hidden}.pasos-ver li{background:var(--c);color:#000;padding:20px 18px 24px;counter-increment:n}.pasos-ver li::before{content:counter(n);font-size:44px;font-weight:800;line-height:1}.pasos-ver h3{margin:14px 0 8px}.pasos-ver p{font-weight:500;font-size:15px}
+.terminos dt{color:var(--duda)!important;font-family:inherit!important;font-size:18px!important}#tropiezos dt{color:var(--critica);font-family:inherit;font-size:18px}.sub{margin-top:52px;font-size:24px}
+.receta-codigo pre{background:#000;border:0}.receta-codigo ol{margin:0;padding-left:24px;color:#dfe1e5;max-width:68ch}.receta-codigo ol li{margin-bottom:12px;padding-left:6px}
+.ficha{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0}.ficha dt{color:var(--c);font-weight:700}.ficha dd{margin:2px 0 0}
+.menu h3{font-size:15px;color:#fff;padding:18px 16px 4px;letter-spacing:0}.menu h3:first-child{padding-top:0}
 .con-copia{position:relative}.con-copia pre{padding-top:52px}.con-copia .copiar{position:absolute;right:8px;top:8px;min-height:36px;padding:0 14px;border-radius:9px;border:0;background:#2b2d31;color:#fff;font-size:14px;font-weight:600}.copiar:hover{background:#44474d}
 .recetas{display:grid;grid-template-columns:320px 1fr;gap:28px;margin-top:28px;align-items:start}
 .menu{display:grid;gap:6px}.menu button{background:none;border:0;text-align:left;padding:14px 16px;border-radius:12px;font-weight:600;color:var(--suave);min-height:48px}
@@ -131,11 +146,11 @@ dialog label{font-weight:600;margin-top:4px}dialog p,dialog li{color:var(--suave
 .limites{columns:2;column-gap:48px;padding-left:20px;margin:24px 0 0;color:#dfe1e5}.limites li{margin-bottom:12px;break-inside:avoid}.limites+.nota{margin-bottom:24px}
 footer.banda{border-top:1px solid var(--linea);display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;padding-block:32px;color:var(--suave);font-size:15px}footer nav{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
 
-@media(max-width:1000px){.bloques{grid-template-columns:repeat(3,minmax(0,1fr))}.bloques button{min-height:170px}.recetas,.aprender-inicio{grid-template-columns:minmax(0,1fr)}.menu{grid-template-columns:1fr 1fr}.errores{grid-template-columns:1fr 1fr}}
+@media(max-width:1000px){.bloques{grid-template-columns:repeat(3,minmax(0,1fr))}.bloques button{min-height:170px}.recetas,.aprender-inicio,.generador{grid-template-columns:minmax(0,1fr)}.menu{grid-template-columns:1fr 1fr}.menu h3{grid-column:1/-1}.pasos-ver{grid-template-columns:1fr}.pasos-ver li{display:grid;grid-template-columns:52px 1fr;column-gap:12px}.pasos-ver li::before{grid-row:1/3}.pasos-ver h3{margin:4px 0}.pasos li{grid-template-columns:56px minmax(0,1fr)}.pasos li>div:last-child{grid-column:2}.pasos .num{font-size:42px}.errores{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){
 .solo-ancho{display:none}.barra{gap:14px;flex-wrap:wrap;row-gap:0}.barra nav{order:3;flex:1 1 55%}.idioma{order:4;margin-bottom:6px}.cuenta{margin-left:auto}.cuenta .boton{padding:0 14px}#btn-cuenta{max-width:92px;display:block}
 .portada{padding:0 0 36px;min-height:0}.mapa{position:relative;inset:auto;height:44svh;grid-row:1}.lema{max-width:none;padding:26px 16px 0}
-.bloques{grid-template-columns:1fr 1fr}.bloques button{min-height:150px;padding:16px 14px}.comparar,.errores{grid-template-columns:minmax(0,1fr)}.limites{columns:1}
+.bloques{grid-template-columns:1fr 1fr}.bloques button{min-height:150px;padding:16px 14px}.comparar,.errores,.explicado>div{grid-template-columns:minmax(0,1fr)}.indice{position:static}.pasos li{grid-template-columns:minmax(0,1fr)}.pasos li>div:last-child{grid-column:1}#vista-aprender section{scroll-margin-top:120px}.limites{columns:1}
 #buscador{flex:1 1 100%;flex-wrap:wrap}#buscar,#orden{flex:1 1 200px}dialog{padding:20px}}
 @media(max-width:480px){.menu{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}

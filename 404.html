@@ -105,20 +105,77 @@
   <section class="banda aprender-inicio">
     <div>
       <h1>De cero a tu primer NDVI</h1>
-      <p>Necesitas Windows de 64 bits y Python 3.10 o más nuevo. No hace falta GDAL. Abre PowerShell en la carpeta de tu proyecto y sigue los tres pasos.</p>
+      <p>No necesitas saber programar. Aquí instalas FloRast paso a paso, entiendes qué hace cada línea y terminas con un mapa de tu propio terreno.</p>
+      <div class="fila">
+        <button class="boton grande" type="button" data-ir="instalar">Empezar a instalar</button>
+        <button class="boton grande fantasma" type="button" data-ir="recetas">Ya uso Python</button>
+      </div>
+      <p class="nota">Funciona en Windows de 64 bits, con Python 3.10 o más nuevo. No hace falta GDAL.</p>
     </div>
-    <ol class="pasos" id="pasos"></ol>
+    <div class="simulador">
+      <h2>¿Qué es el NDVI?</h2>
+      <p>Una planta sana absorbe la luz roja y refleja la infrarroja, que el ojo no ve. El NDVI compara las dos y va de −1 a 1. Mueve los valores de este píxel.</p>
+      <div class="pixel" id="pixel"><output id="ndvi-valor" for="luz-roja luz-nir"></output><span id="ndvi-texto"></span></div>
+      <div id="muestras" class="filtros" role="group" aria-label="Ejemplos de superficie"></div>
+      <label for="luz-roja">Luz roja reflejada <b id="v-roja"></b></label>
+      <input id="luz-roja" type="range" min="1" max="60" value="4">
+      <label for="luz-nir">Luz infrarroja reflejada <b id="v-nir"></b></label>
+      <input id="luz-nir" type="range" min="1" max="60" value="45">
+      <p class="cuenta-ndvi"><code id="formula"></code></p>
+      <p class="nota">Los ejemplos y los rangos son aproximados.</p>
+    </div>
   </section>
-  <section class="banda">
+  <nav class="indice" aria-label="Contenido de esta página" id="indice"></nav>
+  <section class="banda" id="instalar">
+    <h2>Instala todo desde cero</h2>
+    <p class="intro">Son siete pasos y se hacen una sola vez, salvo activar el entorno. Copia cada comando, pégalo en PowerShell y presiona Enter.</p>
+    <ol id="pasos" class="pasos"></ol>
+  </section>
+  <section class="banda" id="lineas">
+    <h2>Tu primer script, línea por línea</h2>
+    <p class="intro">Este es el código del paso 6. No tienes que memorizarlo: casi siempre cambiarás solo la zona, las fechas y el nombre del archivo.</p>
+    <div id="explicado" class="explicado"></div>
+  </section>
+  <section class="banda" id="generador">
+    <h2>Arma el script de tu terreno</h2>
+    <p class="intro">En Google Maps, haz clic derecho sobre tu terreno y luego en las coordenadas: quedan copiadas. Pégalas aquí y el código se escribe solo.</p>
+    <div class="generador">
+      <form id="f-generador" novalidate>
+        <label for="g-centro">Coordenadas del centro (latitud, longitud)</label>
+        <input id="g-centro" value="-34.49, -72.00" autocomplete="off" inputmode="text">
+        <label for="g-ancho">Ancho de la zona, en kilómetros</label>
+        <input id="g-ancho" type="number" min="1" max="50" step="1" value="6">
+        <div class="dos"><div><label for="g-inicio">Desde</label><input id="g-inicio" type="date" value="2025-12-01"></div><div><label for="g-fin">Hasta</label><input id="g-fin" type="date" value="2026-02-28"></div></div>
+        <label for="g-indice">¿Qué quieres ver?</label>
+        <select id="g-indice"></select>
+        <p class="error" role="alert" id="g-error"></p>
+        <p class="ayuda" id="g-resumen"></p>
+      </form>
+      <div><div id="g-codigo"></div><button class="boton" type="button" id="g-bajar">Descargar mi_mapa.py</button><p class="nota">Guárdalo en la carpeta de tu proyecto y ejecútalo con <code>python mi_mapa.py</code></p></div>
+    </div>
+  </section>
+  <section class="banda" id="recetas">
     <h2>Elige lo que necesitas hacer</h2>
     <div class="recetas">
       <div id="menu-recetas" class="menu" role="group" aria-label="Recetas"></div>
       <article id="receta" aria-live="polite"></article>
     </div>
   </section>
-  <section class="banda">
+  <section class="banda" id="ver">
+    <h2>Mira tu mapa en QGIS</h2>
+    <p class="intro">QGIS es un programa gratuito para ver y editar mapas. Se descarga desde <a href="https://qgis.org">qgis.org</a>.</p>
+    <ol id="pasos-ver" class="pasos-ver"></ol>
+  </section>
+  <section class="banda" id="glosario">
+    <h2>Palabras que vas a encontrar</h2>
+    <dl id="terminos" class="errores terminos"></dl>
+  </section>
+  <section class="banda" id="fallas">
     <h2>Si algo falla</h2>
-    <p class="intro">Todos los errores heredan de <code>florast.FloRastError</code>, así que un solo <code>except</code> los atrapa.</p>
+    <p class="intro">Estos son los tropiezos más comunes al empezar.</p>
+    <dl id="tropiezos" class="errores"></dl>
+    <h3 class="sub">Errores que muestra FloRast</h3>
+    <p class="intro">Aparecen al final del mensaje en rojo. Todos los errores heredan de <code>florast.FloRastError</code>, así que un solo <code>except</code> los atrapa.</p>
     <dl id="errores" class="errores"></dl>
   </section>
   <section class="banda">
