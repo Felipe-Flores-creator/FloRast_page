@@ -1,4 +1,11 @@
 import { PASOS, RECETAS, ERRORES, LIMITES } from './aprender.js';
+import { fuenteGitHub, enlaceNuevo } from './github.js';
+
+// En GitHub Pages el sitio vive en una subcarpeta y los datos son issues. El empaquetado agrega esta etiqueta.
+const RAIZ = new URL('.', import.meta.url).pathname.slice(0, -1);
+const REPO = document.querySelector('meta[name="github-repo"]')?.content;
+const leerGitHub = REPO && fuenteGitHub(REPO);
+const urlImagen = (x) => (x.startsWith('https:') ? x : `/imagen/${x}`);
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -9,7 +16,7 @@ function h(tag, props = {}, ...hijos) {
     if (v == null || v === false) continue;
     if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
     else if (k === 'color') e.style.setProperty('--c', `var(--${v})`);
-    else e.setAttribute(k, v === true ? '' : v);
+    else e.setAttribute(k, v === true ? '' : (k === 'href' || k === 'src') && v[0] === '/' ? RAIZ + v : v);
   }
   e.append(...hijos.flat().filter((x) => x != null && x !== false));
   return e;
@@ -31,6 +38,7 @@ let alEntrar = null;
 const filtro = { categoria: '', buscar: '', orden: 'actividad', pagina: 0 };
 
 async function api(ruta, metodo = 'GET', cuerpo) {
+  if (leerGitHub) return leerGitHub(ruta);
   const op = { method: metodo, headers: {} };
   if (cuerpo instanceof Blob) op.body = cuerpo;
   else if (cuerpo) { op.body = JSON.stringify(cuerpo); op.headers['Content-Type'] = 'application/json'; }
@@ -111,7 +119,7 @@ function ponerUsuario(u) {
   $('#btn-admin').textContent = u?.admin ? 'Ver reportes' : 'Administrar';
 }
 function conAlias(fn) {
-  if (yo) return fn();
+  if (yo || REPO) return fn();
   alEntrar = fn;
   $$('#dlg-entrar .error').forEach((e) => { e.textContent = ''; });
   $('#dlg-entrar').showModal();
@@ -229,8 +237,8 @@ function galeria(ids, titulo) {
   return ids.length > 0 && h('div', { class: 'fotos' }, ids.map((id, i) => {
     const alt = `Imagen ${i + 1} de ${titulo}`;
     return h('button', { type: 'button', 'aria-label': `Ampliar imagen ${i + 1}`, onclick: () => {
-      Object.assign($('#dlg-foto img'), { src: `/imagen/${id}`, alt }); $('#dlg-foto').showModal();
-    } }, h('img', { src: `/imagen/${id}`, alt, loading: 'lazy' }));
+      Object.assign($('#dlg-foto img'), { src: urlImagen(id), alt }); $('#dlg-foto').showModal();
+    } }, h('img', { src: urlImagen(id), alt, loading: 'lazy' }));
   }));
 }
 
@@ -256,6 +264,16 @@ function publicar(cat = 'resultado', titulo = '') {
 $('#btn-publicar').onclick = () => publicar(filtro.categoria && filtro.categoria !== 'novedad' ? filtro.categoria : 'resultado');
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-publicar]'); if (b) publicar(b.dataset.publicar, b.dataset.titulo); });
 enviar($('#f-publicar'), async () => {
+  if (REPO) {
+    const titulo = $('#p-titulo').value.trim(); const texto = $('#p-texto').value.trim();
+    if (titulo.length < 5) throw new Error('Escribe al menos 5 caracteres en el título.');
+    if (texto.length < 10) throw new Error('Escribe al menos 10 caracteres en el texto.');
+    const d = enlaceNuevo(REPO, { categoria: catNueva, titulo, texto, version: $('#p-version').value.trim() });
+    if (d.copiar) await copiar(d.copiar);
+    open(d.url, '_blank', 'noopener');
+    $('#dlg-publicar').close();
+    return avisar('Termina en GitHub: agrega tus imágenes y publica');
+  }
   const { id } = await api('/temas', 'POST', {
     categoria: catNueva, titulo: $('#p-titulo').value, texto: $('#p-texto').value, version: $('#p-version').value, imagenes: fotosTema.ids(),
   });
@@ -275,7 +293,7 @@ function pintarFiltros(conteo) {
 }
 function tarjeta(t) {
   return h('article', { class: 'tarjeta', color: t.categoria },
-    t.imagenes[0] && h('img', { class: 'foto', src: `/imagen/${t.imagenes[0]}`, alt: '', loading: 'lazy' }),
+    t.imagenes[0] && h('img', { class: 'foto', src: urlImagen(t.imagenes[0]), alt: '', loading: 'lazy' }),
     h('div', { class: 'cuerpo' },
       h('div', { class: 'meta' }, h('span', { class: 'cat' }, CATS[t.categoria].n), t.fijado && h('span', { class: 'estado' }, 'Fijado'), t.estado !== 'abierto' && h('span', { class: 'estado' }, ESTADO[t.estado])),
       h('h3', {}, h('a', { href: `/tema/${t.id}`, 'data-ruta': true }, t.titulo)),
@@ -332,6 +350,7 @@ function reportar(tema, comentario) {
   }));
 }
 function acciones(x, ruta, tema, comentario, alBorrar) {
+  if (REPO) return [h('a', { class: 'enlace', href: x.url, target: '_blank', rel: 'noopener' }, 'Editar o reportar en GitHub')];
   const enlace = (t, fn) => h('button', { type: 'button', class: 'enlace', onclick: fn }, t);
   return [
     x.mio && enlace('Editar', (e) => { const c = e.target.closest('[data-item]'); const t = $('.texto', c); if (t) { const f = editorTexto(x.texto, ruta); t.replaceWith(f); $('textarea', f).focus(); } }),
@@ -360,6 +379,8 @@ async function verTema(id, vista) {
     const mandar = async () => { await api(`/temas/${id}/comentarios`, 'POST', datos); await mostrar(); avisar('Respuesta publicada'); };
     if (yo) await mandar(); else conAlias(() => mandar().catch((x) => { $('.error', form).textContent = x.message; }));
   });
+  const enGitHub = REPO && h('div', { class: 'editor' }, h('h3', {}, 'Tu respuesta'), h('p', { class: 'intro' }, 'Se escribe en GitHub, con tu cuenta. Ahí puedes pegar o arrastrar imágenes.'),
+    h('div', {}, h('a', { class: 'boton grande', href: `${t.url}#issue-comment-box`, target: '_blank', rel: 'noopener' }, 'Responder en GitHub')));
   // Subir una imagen exige alias, así que se pide antes de abrir el selector.
   $('input[type=file]', zona).addEventListener('click', (e) => { if (!yo) { e.preventDefault(); conAlias(() => {}); } });
 
@@ -370,7 +391,7 @@ async function verTema(id, vista) {
       h('h1', {}, t.titulo),
       h('div', { class: 'meta' }, firma(t), fecha(t.creado), t.editado && h('span', {}, 'editado'), t.version && h('span', {}, `FloRast ${t.version}`)),
       enriquecer(t.texto), galeria(t.imagenes, t.titulo),
-      h('div', { class: 'acciones' }, voto,
+      h('div', { class: 'acciones' }, REPO ? h('a', { class: 'boton fantasma', href: t.url, target: '_blank', rel: 'noopener' }, t.votos ? `Me sirvió · ${t.votos}` : 'Me sirvió') : voto,
         conEstado && (t.mio || yo?.admin) && h('button', { type: 'button', class: 'enlace', onclick: cambiar({ estado: t.estado === 'resuelto' ? 'abierto' : 'resuelto' }) }, t.estado === 'resuelto' ? 'Reabrir' : 'Marcar como resuelto'),
         conEstado && yo?.admin && t.estado === 'abierto' && h('button', { type: 'button', class: 'enlace', onclick: cambiar({ estado: 'revision' }) }, 'Poner en revisión'),
         yo?.admin && h('button', { type: 'button', class: 'enlace', onclick: cambiar({ fijado: !t.fijado }) }, t.fijado ? 'Desfijar' : 'Fijar arriba'),
@@ -380,7 +401,7 @@ async function verTema(id, vista) {
         h('div', { class: 'meta' }, firma(c), fecha(c.creado), c.editado && h('span', {}, 'editado')),
         enriquecer(c.texto), galeria(c.imagenes, `la respuesta de ${c.alias}`),
         h('div', { class: 'acciones' }, acciones(c, `/comentarios/${c.id}`, t.id, c.id, mostrar)))),
-      form));
+      enGitHub || form));
 }
 
 async function verReportes(vista) {
@@ -470,17 +491,18 @@ $('#paletas').append(...Object.entries(PALETAS).map(([n, c]) => {
     valores = g.getImageData(0, 0, c.width, c.height).data;
     colorear(paleta, true);
   };
-  im.src = '/img/ndvi_valores.webp';
+  im.src = `${RAIZ}/img/ndvi_valores.webp`;
 }
 
 /* ---------- Rutas ---------- */
 async function mostrar() {
-  const ruta = location.pathname;
+  const actual = location.pathname;
+  const ruta = actual.slice(RAIZ.length).replace(/^\/index\.html$/, '/') || '/';
   const id = ruta.match(/^\/tema\/(\d+)$/)?.[1];
   const nombre = id ? 'tema' : { '/aprender': 'aprender', '/reportes': 'reportes' }[ruta] || 'inicio';
   const vista = $(`#vista-${nombre}`);
   document.title = { aprender: 'Aprender FloRast', reportes: 'Reportes · Comunidad FloRast' }[nombre] || 'Comunidad FloRast';
-  $$('.barra nav a').forEach((a) => (a.getAttribute('href') === (nombre === 'aprender' ? '/aprender' : '/') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  $$('.barra nav a').forEach((a) => (a.getAttribute('href') === RAIZ + (nombre === 'aprender' ? '/aprender' : '/') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   try {
     if (id) await verTema(id, vista);
     if (nombre === 'reportes') await verReportes(vista);
@@ -488,11 +510,11 @@ async function mostrar() {
   } catch (x) {
     vista.replaceChildren(h('div', { class: 'vacio' }, h('h2', {}, 'No se pudo abrir'), h('p', {}, x.message), h('a', { class: 'boton', href: '/', 'data-ruta': true }, 'Volver a la comunidad')));
   }
-  if (location.pathname !== ruta) return;
+  if (location.pathname !== actual) return;
   for (const v of ['inicio', 'tema', 'aprender', 'reportes']) $(`#vista-${v}`).hidden = v !== nombre;
 }
 async function ir(ruta, nueva = true) {
-  if (nueva) history.pushState(null, '', ruta);
+  if (nueva) history.pushState(null, '', RAIZ + ruta);
   const cambio = async () => { await mostrar(); if (nueva) scrollTo(0, 0); };
   if (document.startViewTransition && !document.hidden) await document.startViewTransition(cambio).updateCallbackDone; else await cambio();
   $('#principal').focus({ preventScroll: true });
@@ -500,9 +522,18 @@ async function ir(ruta, nueva = true) {
 document.addEventListener('click', (e) => {
   const a = e.target.closest('a[data-ruta]');
   if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
-  e.preventDefault(); ir(a.getAttribute('href'));
+  e.preventDefault(); ir(a.getAttribute('href').slice(RAIZ.length));
 });
 addEventListener('popstate', () => ir(null, false));
 
-try { ponerUsuario((await api('/yo')).usuario); } catch { /* sin conexión: se navega sin cuenta */ }
+if (REPO) {
+  $('#btn-cuenta').hidden = $('#btn-admin').hidden = true;
+  $('#dlg-publicar [data-subida]').replaceChildren(h('p', { class: 'ayuda' }, 'El último paso es en GitHub, con tu cuenta. Ahí pegas o arrastras tus imágenes y publicas.'));
+  $('#f-publicar [type=submit]').textContent = 'Continuar en GitHub';
+  $('#dlg-normas ul').replaceChildren(...['Critica el software con toda la dureza que haga falta. A las personas, con respeto.',
+    'Sube solo imágenes que puedas compartir, y cita la fuente de los datos.',
+    'No publiques datos personales ni claves. Una foto puede llevar su ubicación GPS en los metadatos: quítala antes de subirla.',
+    'Lo que publicas es público y queda en GitHub, con tu nombre de usuario y bajo sus condiciones. Se edita allí mismo.',
+    'Esta página no usa cookies ni rastreadores.'].map((t) => h('li', {}, t)));
+} else try { ponerUsuario((await api('/yo')).usuario); } catch { /* sin conexión: se navega sin cuenta */ }
 mostrar();
