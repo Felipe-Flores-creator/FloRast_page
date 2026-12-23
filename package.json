@@ -1,0 +1,19 @@
+{
+  "name": "florast-comunidad",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "db:local": "wrangler d1 migrations apply florast-comunidad --local",
+    "db:remota": "wrangler d1 migrations apply florast-comunidad --remote",
+    "dev": "npm run db:local && wrangler dev --port 8787",
+    "test": "node --test pruebas/api.test.js pruebas/paginas.test.js",
+    "publicar": "wrangler deploy"
+  },
+  "devDependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
+    "miniflare": "5.20261207.1",
+    "wrangler": "^4.172.1"
+  }
+}
