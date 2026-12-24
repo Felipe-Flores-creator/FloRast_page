@@ -1,5 +1,5 @@
 // Español es el idioma base. Cada texto en español es la clave de su traducción.
-import { EN } from './en.js?v=3fec83e175';
+import { EN } from './en.js?v=ee2bbcbead';
 
 let guardado = null;
 try { guardado = localStorage.getItem('idioma'); } catch { /* almacenamiento bloqueado: queda en español */ }
