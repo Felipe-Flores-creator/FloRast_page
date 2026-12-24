@@ -37,6 +37,7 @@ main:focus{outline:0}
 .mapa{position:absolute;inset:0 0 0 44%;z-index:-1}
 .mapa canvas{width:100%;height:100%;object-fit:cover;display:block;image-rendering:auto}
 .lema{max-width:min(520px,36vw);display:grid;gap:24px;justify-items:start}
+.lema h1{font-size:min(4vw,58px)}
 .lema>p:not(.pie-mapa){font-size:18px;color:#dfe1e5}
 .paletas{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .paletas button{background:none;border:0;padding:0 0 2px;font-size:13px;color:var(--suave);text-align:left;min-height:44px}
@@ -107,7 +108,7 @@ footer.banda{border-top:1px solid var(--linea);display:flex;flex-wrap:wrap;gap:1
 @media(max-width:1000px){.bloques{grid-template-columns:repeat(3,minmax(0,1fr))}.bloques a{min-height:170px}.recetas,.aprender-inicio,.generador{grid-template-columns:minmax(0,1fr)}.menu{grid-template-columns:1fr 1fr}.menu h3{grid-column:1/-1}.pasos-ver{grid-template-columns:1fr}.pasos-ver li{display:grid;grid-template-columns:52px 1fr;column-gap:12px}.pasos-ver li::before{grid-row:1/3}.pasos-ver h3{margin:4px 0}.pasos li{grid-template-columns:56px minmax(0,1fr)}.pasos li>div:last-child{grid-column:2}.pasos .num{font-size:42px}.errores{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){
 .solo-ancho{display:none}.barra{gap:14px;flex-wrap:wrap;row-gap:0}.barra nav{order:3;flex:1 1 55%}.idioma{order:4;margin-bottom:6px}.cuenta{margin-left:auto}.cuenta .boton{padding:0 14px}
-.portada{padding:0 0 36px;min-height:0}.mapa{position:relative;inset:auto;height:44svh;grid-row:1}.lema{max-width:none;padding:26px 16px 0}
+.portada{padding:0 0 36px;min-height:0}.mapa{position:relative;inset:auto;height:44svh;grid-row:1}.lema{max-width:none;padding:26px 16px 0}.lema h1{font-size:min(9.6vw,58px)}
 .bloques{grid-template-columns:1fr 1fr}.bloques a{min-height:150px;padding:16px 14px}.comparar,.errores,.explicado>div{grid-template-columns:minmax(0,1fr)}.indice{position:static}.pasos li{grid-template-columns:minmax(0,1fr)}.pasos li>div:last-child{grid-column:1}#vista-aprender section{scroll-margin-top:120px}.limites{columns:1}}
 @media(max-width:480px){.menu{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
