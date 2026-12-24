@@ -30,7 +30,7 @@ export const EN = {
   'Inicio': 'Home',
   'Participar': 'Get involved',
   'Participar en GitHub': 'Get involved on GitHub',
-  'Mapas satelitales grandes en un computador común': 'Large satellite maps on an ordinary computer',
+  'FloRast: Controla y mejora tu geoprocesamiento': 'FloRast: Control and improve your geoprocessing',
   'FloRast es un motor ráster escrito en Rust que se usa desde Python y QGIS. Trabaja por bloques y tú decides cuánta memoria puede ocupar.': 'FloRast is a raster engine written in Rust that you use from Python and QGIS. It works block by block, and you decide how much memory it can take.',
   'Son resultados reales de FloRast, con sus límites a la vista.': 'These are real FloRast results, with their limits in plain view.',
   '¿Cómo quieres participar?': 'How do you want to get involved?',
