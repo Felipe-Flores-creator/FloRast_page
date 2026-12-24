@@ -4,9 +4,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { EN } from '../public/en.js';
 import { INSTALAR, LINEAS, INDICES, MUESTRAS, NIVELES, RECETAS, TROPIEZOS, ERRORES, LIMITES, VER, GLOSARIO } from '../public/aprender.js';
+import { RESULTADOS } from '../public/resultados.js';
 import { armarGuion } from '../public/generador.js';
 import { aIngles } from '../public/idioma.js';
-import { aTema, enlaceNuevo } from '../public/github.js';
 
 const IGUALES = /^(FloRast|FloRast_pruebas|GitHub|PyPI|Alias|ES|EN|Español|English|20 m|5 m|super_resolve|except|florast\.FloRastError|```|×|\.|0\.0\.6|Bugs?|qgis\.org|\w+Error)$/;
 const faltan = (l) => [...new Set(l)].filter((x) => x && !EN[x] && !IGUALES.test(x));
@@ -30,6 +30,10 @@ test('aprender.js', () => {
   assert.equal(sinTraducir, null);
   assert.match(aIngles('profile="ahorro"'), /ahorro/); // valor de la API: no se traduce
 });
+test('resultados.js', () => {
+  assert.deepEqual(faltan(RESULTADOS.flatMap((r) => [r.n, r.d])), []);
+  for (const r of RESULTADOS) assert.ok(readFileSync(`public${r.i}`).length > 1000, r.i);
+});
 test('generador de script', () => {
   const base = { centro: '-34.49, -72.00', ancho: 6, inicio: '2025-12-01', fin: '2026-02-28', indice: 'ndvi' };
   const hoy = new Date('2026-12-23');
@@ -40,9 +44,4 @@ test('generador de script', () => {
     const e = armarGuion({ ...base, ...mal }, hoy).error;
     assert.ok(e && EN[e], JSON.stringify(mal));
   }
-});
-test('una publicación escrita en inglés cae en la misma categoría', () => {
-  const title = new URL(enlaceNuevo('a/b', { categoria: 'duda', titulo: 'Clip', texto: 'x', idioma: 'en' }).url).searchParams.get('title');
-  assert.equal(title, '[Question] Clip');
-  assert.equal(aTema({ number: 1, title, body: '', labels: [], created_at: 0, updated_at: 0 }).categoria, 'duda');
 });

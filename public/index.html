@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Comunidad FloRast</title>
-<meta name="description" content="Resultados, dudas, bugs, críticas e ideas sobre FloRast, el motor ráster en Rust para Python y QGIS. Publica imágenes, conversa y aprende a usarlo.">
+<title>FloRast</title>
+<meta name="description" content="FloRast es un motor ráster escrito en Rust para Python y QGIS. Mira resultados reales, aprende a usarlo desde cero y participa en GitHub.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/icono.svg" type="image/svg+xml">
 <link rel="preload" href="/fuentes/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -15,7 +15,7 @@
 <header class="barra">
   <a class="marca" href="/" data-ruta><img src="/icono.svg" alt="" width="28" height="28">FloRast</a>
   <nav aria-label="Principal">
-    <a href="/" data-ruta>Comunidad</a>
+    <a href="/" data-ruta>Inicio</a>
     <a href="/aprender" data-ruta>Aprender</a>
     <a href="https://github.com/Felipe-Flores-creator/FloRast" class="solo-ancho">GitHub</a>
   </nav>
@@ -24,8 +24,7 @@
     <button type="button" lang="en" aria-pressed="false" title="English">EN</button>
   </div>
   <div class="cuenta">
-    <button id="btn-cuenta" class="boton fantasma" type="button">Entrar</button>
-    <button id="btn-publicar" class="boton" type="button">Publicar</button>
+    <button class="boton" type="button" data-participar>Participar</button>
   </div>
 </header>
 
@@ -37,42 +36,29 @@
       <canvas id="mapa" width="927" height="1056" role="img" aria-label="Mapa de NDVI del oeste de la Región de O'Higgins, Chile, procesado con FloRast"></canvas>
     </div>
     <div class="lema">
-      <h1>Muestra lo que hiciste con FloRast</h1>
-      <p>Publica tus resultados, reporta un bug, critica, pregunta. Aquí conversan quienes usan el motor ráster en Rust, y aquí también se aprende a usarlo.</p>
+      <h1>Mapas satelitales grandes en un computador común</h1>
+      <p>FloRast es un motor ráster escrito en Rust que se usa desde Python y QGIS. Trabaja por bloques y tú decides cuánta memoria puede ocupar.</p>
       <div class="fila">
-        <button class="boton grande" type="button" data-publicar="resultado">Publicar un resultado</button>
-        <a class="boton grande fantasma" href="/aprender" data-ruta>Aprender desde cero</a>
+        <a class="boton grande" href="/aprender" data-ruta>Aprender desde cero</a>
+        <button class="boton grande fantasma" type="button" data-participar>Participar en GitHub</button>
       </div>
       <div class="paletas" role="group" aria-label="Paleta de color del mapa" id="paletas"></div>
       <p class="pie-mapa">NDVI del verano 2025-26, oeste de O'Higgins: 102 millones de píxeles en 38,5 minutos y 911 MB de memoria, en un portátil de 8 GB. Contiene datos modificados de Copernicus Sentinel-2.</p>
     </div>
   </section>
 
-  <section class="banda">
-    <h2>¿Qué quieres contar?</h2>
-    <div id="bloques" class="bloques"></div>
-  </section>
-
-  <section class="banda" id="conversaciones">
+  <section class="banda resultados" id="resultados">
     <div class="cabecera">
-      <h2>Conversaciones</h2>
-      <form id="buscador" role="search">
-        <input id="buscar" type="search" placeholder="Buscar por tema o alias" aria-label="Buscar por tema o alias" maxlength="80">
-        <select id="orden" aria-label="Orden">
-          <option value="actividad">Con actividad reciente</option>
-          <option value="nuevos">Más nuevas</option>
-          <option value="utiles">Más útiles</option>
-        </select>
-      </form>
+      <h2>Lo que hemos logrado hasta ahora</h2>
+      <button id="cinta-pausa" class="boton fantasma" type="button">Pausar</button>
     </div>
-    <div id="filtros" class="filtros" role="group" aria-label="Filtrar por categoría"></div>
-    <div id="lista" class="lista" aria-live="polite"></div>
-    <div class="centro"><button id="mas" class="boton fantasma" type="button" hidden>Ver más</button></div>
+    <div id="cinta" class="cinta" role="region" aria-label="Resultados de FloRast" tabindex="0"></div>
+    <p class="nota">Toca una imagen para ver cómo se hizo y se midió. Fuentes: Copernicus Sentinel-2 (datos modificados); vuelos de Ariel López en OpenAerialMap, NeonTreeEvaluation y OAM-TCD, con licencia CC BY 4.0; LiDAR de ©swisstopo. Imágenes recortadas y procesadas con FloRast.</p>
   </section>
 
   <section class="banda">
     <h2>Mueve la línea y compara</h2>
-    <p class="intro">Son resultados reales de FloRast, con sus límites a la vista. Publica los tuyos igual: el antes, el después y lo que no salió bien.</p>
+    <p class="intro">Son resultados reales de FloRast, con sus límites a la vista.</p>
     <div class="comparar">
       <figure>
         <div class="corte" style="aspect-ratio:555/480">
@@ -95,10 +81,21 @@
     </div>
     <p class="nota">Contiene datos modificados de Copernicus Sentinel-2. Cómo se midió: <a href="https://github.com/Felipe-Flores-creator/FloRast_pruebas">FloRast_pruebas</a>.</p>
   </section>
-</div>
 
-<div id="vista-tema" class="banda angosta" hidden></div>
-<div id="vista-reportes" class="banda angosta" hidden></div>
+  <section class="banda" id="participar">
+    <h2>¿Cómo quieres participar?</h2>
+    <p class="intro">Todo ocurre en el repositorio de FloRast. Elige una opción y GitHub se abre con el mensaje ya preparado para completar.</p>
+    <div class="bloques">
+      <a style="--c:var(--critica)" href="https://github.com/Felipe-Flores-creator/FloRast/blob/main/CONTRIBUTING.md" data-href-en="https://github.com/Felipe-Flores-creator/FloRast/blob/main/CONTRIBUTING.en.md" target="_blank" rel="noopener"><b>Colabora con código</b><span>Cómo hacer un fork, probar tu cambio y proponerlo.</span></a>
+      <a data-abrir="discusion" style="--c:var(--discusion)" href="https://github.com/Felipe-Flores-creator/FloRast/issues/new" target="_blank" rel="noopener"><b>Abre una discusión</b><span>Métodos, críticas y comparaciones con otras herramientas.</span></a>
+      <a data-abrir="duda" style="--c:var(--duda)" href="https://github.com/Felipe-Flores-creator/FloRast/issues/new" target="_blank" rel="noopener"><b>Pregunta</b><span>Cómo instalarla, qué función usar, por qué no corre.</span></a>
+      <a data-abrir="bug" style="--c:var(--bug)" href="https://github.com/Felipe-Flores-creator/FloRast/issues/new" target="_blank" rel="noopener"><b>Reporta un bug</b><span>Qué hiciste, qué esperabas y qué pasó.</span></a>
+      <a data-abrir="idea" style="--c:var(--idea)" href="https://github.com/Felipe-Flores-creator/FloRast/issues/new" target="_blank" rel="noopener"><b>Propón una idea</b><span>Una función nueva o una forma más simple de usarla.</span></a>
+      <a data-abrir="resultado" style="--c:var(--resultado)" href="https://github.com/Felipe-Flores-creator/FloRast/issues/new" target="_blank" rel="noopener"><b>Muestra un resultado</b><span>Un mapa, un mosaico o una medición, con sus imágenes.</span></a>
+    </div>
+    <p class="nota">Necesitas una cuenta gratuita de GitHub, y lo que publiques ahí será público. También puedes solo leer <a href="https://github.com/Felipe-Flores-creator/FloRast/issues">lo que ya se ha conversado</a>.</p>
+  </section>
+</div>
 
 <div id="vista-aprender" hidden>
   <section class="banda aprender-inicio">
@@ -181,86 +178,21 @@
     <h2>Lo que todavía no hace</h2>
     <ul class="limites" id="limites"></ul>
     <p class="nota">La referencia completa está en la <a href="https://github.com/Felipe-Flores-creator/FloRast/blob/main/docs/GUIA_DE_USO.md" data-href-en="https://github.com/Felipe-Flores-creator/FloRast/blob/main/docs/en/USER_GUIDE.md">guía de uso</a>. Esta página corresponde a la versión 0.0.6.</p>
-    <div class="fila"><button class="boton grande" type="button" data-publicar="duda">Hacer una pregunta</button></div>
+    <div class="fila"><a class="boton grande" data-abrir="duda" href="https://github.com/Felipe-Flores-creator/FloRast/issues/new" target="_blank" rel="noopener">Hacer una pregunta</a></div>
   </section>
 </div>
 </main>
 
 <footer class="banda">
-  <p>FloRast es software libre con licencia MIT, creado por Felipe Flores Cuadra.</p>
+  <p>FloRast es software libre con licencia MIT, creado por Felipe Flores Cuadra. Esta página no usa cookies ni rastreadores.</p>
   <nav aria-label="Enlaces">
     <a href="https://github.com/Felipe-Flores-creator/FloRast">Código</a>
     <a href="https://pypi.org/project/florast/">PyPI</a>
     <a href="https://github.com/Felipe-Flores-creator/FloRast/releases">Versiones</a>
     <a href="https://github.com/Felipe-Flores-creator/FloRast_pruebas">Pruebas</a>
-    <button type="button" id="btn-normas" class="enlace">Normas y privacidad</button>
-    <button type="button" id="btn-admin" class="enlace">Administrar</button>
   </nav>
 </footer>
 
-<dialog id="dlg-publicar" aria-labelledby="t-publicar">
-  <form id="f-publicar" novalidate>
-    <header><h2 id="t-publicar">Nueva publicación</h2><button type="button" class="cerrar" data-cerrar aria-label="Cerrar">×</button></header>
-    <div id="cat-publicar" class="filtros" role="radiogroup" aria-label="Categoría"></div>
-    <label for="p-titulo">Título</label>
-    <input id="p-titulo" maxlength="120" autocomplete="off">
-    <label for="p-texto">Texto</label>
-    <textarea id="p-texto" rows="8" maxlength="10000"></textarea>
-    <p class="ayuda">Para mostrar código, enciérralo entre líneas con <code>```</code></p>
-    <div data-subida></div>
-    <label for="p-version">Versión de FloRast (opcional)</label>
-    <input id="p-version" maxlength="40" placeholder="0.0.6" autocomplete="off">
-    <p class="error" role="alert"></p>
-    <button class="boton grande" type="submit">Publicar</button>
-  </form>
-</dialog>
-
-<dialog id="dlg-entrar" aria-labelledby="t-entrar">
-  <form id="f-alias" novalidate>
-    <header><h2 id="t-entrar">Elige un alias</h2><button type="button" class="cerrar" data-cerrar aria-label="Cerrar">×</button></header>
-    <p>Es el nombre con que te verán los demás. No pedimos correo ni contraseña.</p>
-    <label for="e-alias">Alias</label>
-    <input id="e-alias" maxlength="24" autocomplete="nickname">
-    <input class="trampa" id="e-web" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <p class="error" role="alert"></p>
-    <button class="boton grande" type="submit">Crear alias</button>
-  </form>
-  <form id="f-codigo" novalidate>
-    <label for="e-codigo">¿Ya tienes uno? Entra con tu código</label>
-    <div class="fila junta"><input id="e-codigo" maxlength="60" autocomplete="off" spellcheck="false"><button class="boton fantasma" type="submit">Entrar</button></div>
-    <p class="error" role="alert"></p>
-  </form>
-</dialog>
-
-<dialog id="dlg-codigo" aria-labelledby="t-codigo">
-  <h2 id="t-codigo">Guarda tu código</h2>
-  <p>Es la única forma de recuperar tu alias en otro equipo o navegador. No volveremos a mostrarlo.</p>
-  <p class="codigo"><code id="codigo"></code></p>
-  <div class="fila"><button class="boton" type="button" id="copiar-codigo">Copiar</button><button class="boton fantasma" type="button" data-cerrar>Ya lo guardé</button></div>
-</dialog>
-
-<dialog id="dlg-pregunta" aria-labelledby="t-pregunta">
-  <form id="f-pregunta" novalidate>
-    <h2 id="t-pregunta"></h2><p id="d-pregunta"></p>
-    <label for="i-pregunta" id="l-pregunta"></label><input id="i-pregunta" maxlength="500" autocomplete="off">
-    <p class="error" role="alert"></p>
-    <div class="fila"><button class="boton" type="submit" id="ok-pregunta"></button><button class="boton fantasma" type="button" data-cerrar>Cancelar</button></div>
-  </form>
-</dialog>
-
-<dialog id="dlg-normas" aria-labelledby="t-normas">
-  <header><h2 id="t-normas">Normas y privacidad</h2><button type="button" class="cerrar" data-cerrar aria-label="Cerrar">×</button></header>
-  <ul>
-    <li>Critica el software con toda la dureza que haga falta. A las personas, con respeto.</li>
-    <li>Sube solo imágenes que puedas compartir, y cita la fuente de los datos.</li>
-    <li>No publiques datos personales ni claves, tampoco en capturas de pantalla.</li>
-    <li>Las imágenes se reducen en tu navegador antes de subirse, y así pierden los metadatos, incluida la ubicación GPS.</li>
-    <li>Todo lo que publicas es público. Puedes borrarlo cuando quieras.</li>
-    <li>Usamos una sola cookie, para mantener tu sesión. No hay rastreadores. Para frenar abusos guardamos un hash temporal de tu IP, nunca la IP.</li>
-  </ul>
-</dialog>
-
-<dialog id="dlg-foto" aria-label="Imagen ampliada"><button type="button" class="cerrar" data-cerrar aria-label="Cerrar">×</button><img alt=""></dialog>
 <div id="aviso" role="status"></div>
 <noscript><p class="banda">Esta página necesita JavaScript.</p></noscript>
 <script type="module" src="/app.js"></script>
