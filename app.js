@@ -1,8 +1,8 @@
-import { INSTALAR, LINEAS, INDICES, MUESTRAS, NIVELES, RECETAS, TROPIEZOS, ERRORES, LIMITES, VER, GLOSARIO } from './aprender.js';
-import { armarGuion } from './generador.js';
-import { enlaceIssue } from './enlaces.js';
-import { PRUEBAS, RESULTADOS } from './resultados.js';
-import { _, idioma, cambiarIdioma, traducirPagina, codigo } from './idioma.js';
+import { INSTALAR, LINEAS, INDICES, MUESTRAS, NIVELES, RECETAS, TROPIEZOS, ERRORES, LIMITES, VER, GLOSARIO } from './aprender.js?v=3fec83e175';
+import { armarGuion } from './generador.js?v=3fec83e175';
+import { enlaceIssue } from './enlaces.js?v=3fec83e175';
+import { PRUEBAS, RESULTADOS } from './resultados.js?v=3fec83e175';
+import { _, idioma, cambiarIdioma, traducirPagina, codigo } from './idioma.js?v=3fec83e175';
 
 traducirPagina();
 
